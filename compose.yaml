@@ -1,0 +1,61 @@
+# ModernizeAI local development stack.
+#   docker compose up --build
+# Ports are published on 127.0.0.1 only; nothing is exposed to the network.
+# Not a production deployment configuration (see docs/deployment.md).
+
+name: modernize-ai
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    image: modernize-ai-backend:0.1.0
+    environment:
+      MODERNIZE_ENVIRONMENT: ${MODERNIZE_ENVIRONMENT:-development}
+      MODERNIZE_LOG_LEVEL: ${MODERNIZE_LOG_LEVEL:-INFO}
+      MODERNIZE_LOG_FORMAT: ${MODERNIZE_LOG_FORMAT:-json}
+      MODERNIZE_DOCS_ENABLED: ${MODERNIZE_DOCS_ENABLED:-true}
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - modernize-net
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    # Health check is defined in docker/backend.Dockerfile.
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    image: modernize-ai-frontend:0.1.0
+    environment:
+      # Docker Compose service discovery: reach the backend by service name.
+      MODERNIZE_API_BASE_URL: http://backend:8000
+      MODERNIZE_API_TIMEOUT_SECONDS: ${MODERNIZE_API_TIMEOUT_SECONDS:-5}
+    ports:
+      - "127.0.0.1:8501:8501"
+    networks:
+      - modernize-net
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  # Private bridge network shared by the two services.
+  modernize-net:
+    driver: bridge
