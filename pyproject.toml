@@ -4,7 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "modernize-ai"
-dynamic = ["version"]
+# Single source of the application version; app.__version__ reads it from package metadata.
+version = "0.1.0"
 description = "Enterprise application modernization and intelligence platform (portfolio project)."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -20,9 +21,6 @@ dependencies = [
 [project.optional-dependencies]
 frontend = ["streamlit>=1.40"]
 dev = ["pytest>=8.3", "ruff>=0.8"]
-
-[tool.setuptools.dynamic]
-version = { attr = "app.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["app*", "frontend*"]

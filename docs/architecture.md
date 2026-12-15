@@ -82,7 +82,7 @@ application consumes its results as snapshots (see [ADR-0001](adr/0001-modular-m
 |---|---|---|
 | GET | `/` | Service identification |
 | GET | `/health` | Liveness (independent of optional data sources) |
-| GET | `/version` | Application version (`app.__version__`, single source) |
+| GET | `/version` | Application version (declared in `pyproject.toml`, exposed as `app.__version__`) |
 | GET | `/api/v1/analytics/snapshot` | Current analytics snapshot |
 | GET | `/api/v1/analytics/metrics/{metric_name}` | One snapshot metric |
 | GET | `/docs`, `/redoc`, `/openapi.json` | API documentation (toggle with `MODERNIZE_DOCS_ENABLED`) |

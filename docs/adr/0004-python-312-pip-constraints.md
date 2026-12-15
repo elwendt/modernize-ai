@@ -15,8 +15,9 @@ Builds must be reproducible across Windows development, Linux CI and Linux conta
   project virtual environment (`.venv`, untracked).
 - Declare `requires-python = ">=3.12,<3.13"`. CI and both Docker images use 3.12.
 - Declare dependencies in `pyproject.toml` (setuptools build backend) with optional
-  extras `frontend` and `dev`. The version comes from a single source,
-  `app.__version__`.
+  extras `frontend` and `dev`. The version is declared once, as
+  `project.version` in `pyproject.toml`. `app.__version__` reads it from the installed
+  package metadata, so the frontend image can build the project without the backend source.
 - Pin resolved versions in `constraints.txt` (from `pip freeze`) and apply them in CI
   and Docker with `pip install --constraint constraints.txt`.
 
