@@ -33,7 +33,8 @@ app = ["data/snapshots/*.json"]
 target-version = "py312"
 line-length = 100
 # databricks/ is maintained by the project owner and may contain notebook exports.
-extend-exclude = ["databricks"]
+# samples/ holds legacy code that is analysed as input and must stay unmodified.
+extend-exclude = ["databricks", "samples"]
 
 [tool.ruff.lint]
 select = [
