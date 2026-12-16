@@ -16,6 +16,8 @@ dependencies = [
     "pydantic>=2.8",
     "pydantic-settings>=2.4",
     "httpx>=0.27",
+    # Static security analysis of approved bundled samples (run as a subprocess).
+    "bandit>=1.7",
 ]
 
 [project.optional-dependencies]
