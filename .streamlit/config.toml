@@ -1,0 +1,9 @@
+# Local Streamlit configuration (read when Streamlit is started from the project root).
+
+[browser]
+# Do not send usage telemetry.
+gatherUsageStats = false
+
+[client]
+# Hide developer menu options from viewers.
+toolbarMode = "viewer"

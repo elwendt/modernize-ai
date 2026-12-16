@@ -1,0 +1,16 @@
+# Shared by both images (build context is the repository root).
+# Allow-list: exclude everything, then include only what the Dockerfiles copy.
+*
+
+!pyproject.toml
+!constraints.txt
+!README.md
+!app/
+!frontend/
+
+# Never send caches, local secrets or bytecode into the build context.
+**/__pycache__
+**/*.py[cod]
+**/.env
+**/.env.*
+**/secrets.toml

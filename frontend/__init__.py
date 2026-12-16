@@ -1,0 +1,1 @@
+"""ModernizeAI Streamlit frontend package."""

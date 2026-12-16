@@ -1,0 +1,36 @@
+{
+  "snapshot_id": "demo-synthetic-2026-12-14",
+  "generated_at": "2026-12-14T00:00:00Z",
+  "source": "synthetic",
+  "contract_status": "provisional",
+  "metrics": [
+    {
+      "name": "applications_in_portfolio",
+      "label": "Applications in portfolio",
+      "value": 6,
+      "unit": "count",
+      "description": "Synthetic legacy applications registered for assessment."
+    },
+    {
+      "name": "applications_assessed",
+      "label": "Applications assessed",
+      "value": 0,
+      "unit": "count",
+      "description": "Applications with a completed deterministic assessment. Analysis is not implemented yet."
+    },
+    {
+      "name": "source_files_inventoried",
+      "label": "Source files inventoried",
+      "value": 148,
+      "unit": "count",
+      "description": "Synthetic count of source files across the demonstration portfolio."
+    },
+    {
+      "name": "lines_of_code",
+      "label": "Lines of code",
+      "value": 21430,
+      "unit": "lines",
+      "description": "Synthetic total lines of code across the demonstration portfolio."
+    }
+  ]
+}
