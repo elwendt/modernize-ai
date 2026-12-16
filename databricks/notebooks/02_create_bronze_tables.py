@@ -170,3 +170,24 @@ display(high_priority_apps)
 
 # MAGIC %sql
 # MAGIC SHOW TABLES IN modernizeai.bronze;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC DESCRIBE DETAIL modernizeai.bronze.applications;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT COUNT(*) AS application_count
+# MAGIC FROM modernizeai.bronze.applications;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC DESCRIBE TABLE modernizeai.bronze.findings;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC DESCRIBE HISTORY modernizeai.bronze.applications;
