@@ -141,7 +141,7 @@ The fixtures are **fictional** and generated deterministically, with no randomne
 
 | | Synthetic fixtures | Real analyzer output |
 |---|---|---|
-| Location | `contracts/fixtures/` (committed) | `exports/<assessment-id>/` (generated, not committed) |
+| Location | `contracts/fixtures/` (committed) | `exports/<assessment-id>/contract/` (generated, not committed) |
 | `analyzer_version` | `synthetic-fixture-1.0.0` | ModernizeAI and analyzer versions |
 | `detection_method` | `SYNTHETIC` | `AST_RULE` or `BANDIT` |
 | ID segment | `-SYN-` | none |

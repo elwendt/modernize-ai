@@ -11,3 +11,5 @@ owner approves it, then *Accepted* (or *Superseded by ADR-NNNN*).
 | [0003](0003-configuration-and-logging.md) | Environment configuration with pydantic-settings and stdlib JSON logging | Proposed |
 | [0004](0004-python-312-pip-constraints.md) | Python 3.12 baseline with pip and a constraints file | Proposed |
 | [0005](0005-container-layout.md) | Two hardened, multi-stage container images orchestrated by Compose | Proposed |
+| [0006](0006-contract-implementation-and-identifiers.md) | Data contract implementation, identifiers and provenance | Accepted |
+| [0007](0007-deterministic-static-analysis.md) | Deterministic static analysis of approved samples | Proposed |
