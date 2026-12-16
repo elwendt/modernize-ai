@@ -7,6 +7,7 @@
 !README.md
 !app/
 !frontend/
+!samples/
 
 # Never send caches, local secrets or bytecode into the build context.
 **/__pycache__

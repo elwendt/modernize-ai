@@ -21,7 +21,8 @@ FROM python:3.12-slim AS runtime
 
 ENV PATH="/opt/venv/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    MODERNIZE_SAMPLES_DIR=/srv/samples
 
 RUN groupadd --system --gid 10001 modernize \
     && useradd --system --uid 10001 --gid modernize --no-create-home \
@@ -30,6 +31,9 @@ RUN groupadd --system --gid 10001 modernize \
 # Only the virtual environment (with the installed application) is copied; no
 # source tree, build tools or package caches reach the runtime image.
 COPY --from=builder /opt/venv /opt/venv
+# Approved bundled samples for static analysis: owned by root, read-only to the app
+# user. They are parsed as text and never executed.
+COPY --chown=root:root samples /srv/samples
 
 WORKDIR /srv
 USER modernize:modernize

@@ -20,65 +20,22 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 from app.contracts.dataset import DATASET_FILES, ContractDataset, dump_records, validate_integrity
+from app.contracts.portfolio import PORTFOLIO_APPLICATIONS
 from app.models.contract import (
     Application,
     Assessment,
     AssessmentStatus,
-    BusinessCriticality,
     Confidence,
     Finding,
     FindingCategory,
-    LifecycleStatus,
     Severity,
 )
 
 SYNTHETIC_ANALYZER_VERSION = "synthetic-fixture-1.0.0"
 SYNTHETIC_DETECTION_METHOD = "SYNTHETIC"
 
-# Must stay identical to the Day 1 seed rows in
-# databricks/notebooks/02_create_bronze_tables.py (modernizeai.bronze.applications).
-SEED_APPLICATIONS: tuple[Application, ...] = (
-    Application(
-        application_id="APP-001",
-        application_name="Inventory Management System",
-        department="Operations",
-        technology_stack=["Python", "Tkinter", "SQLite"],
-        business_criticality=BusinessCriticality.HIGH,
-        lifecycle_status=LifecycleStatus.ACTIVE,
-    ),
-    Application(
-        application_id="APP-002",
-        application_name="Permit Management System",
-        department="Planning",
-        technology_stack=["ASP.NET", "SQL Server"],
-        business_criticality=BusinessCriticality.CRITICAL,
-        lifecycle_status=LifecycleStatus.MAINTENANCE,
-    ),
-    Application(
-        application_id="APP-003",
-        application_name="Transportation Reporting System",
-        department="Transportation",
-        technology_stack=["SQL Server", "SSRS"],
-        business_criticality=BusinessCriticality.HIGH,
-        lifecycle_status=LifecycleStatus.ACTIVE,
-    ),
-    Application(
-        application_id="APP-004",
-        application_name="Employee Directory",
-        department="Human Resources",
-        technology_stack=["PHP", "MySQL"],
-        business_criticality=BusinessCriticality.MEDIUM,
-        lifecycle_status=LifecycleStatus.DEPRECATED,
-    ),
-    Application(
-        application_id="APP-005",
-        application_name="Project Tracking System",
-        department="Administration",
-        technology_stack=["Microsoft Access", "VBA"],
-        business_criticality=BusinessCriticality.HIGH,
-        lifecycle_status=LifecycleStatus.DEPRECATED,
-    ),
-)
+# The portfolio records equal the Day 1 Bronze seed rows (see app.contracts.portfolio).
+SEED_APPLICATIONS: tuple[Application, ...] = PORTFOLIO_APPLICATIONS
 
 # Fictional source paths per application, matching each technology stack.
 _SOURCE_FILES: dict[str, tuple[str, str, str]] = {

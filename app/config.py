@@ -15,6 +15,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 DEFAULT_SNAPSHOT_PATH = (
     Path(__file__).parent / "data" / "snapshots" / "demo_analytics_snapshot.json"
 )
+# Repository samples/ directory when running from a source checkout. Containers set
+# MODERNIZE_SAMPLES_DIR explicitly.
+DEFAULT_SAMPLES_DIR = Path(__file__).resolve().parents[1] / "samples"
 
 Environment = Literal["development", "test", "production"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
@@ -42,6 +45,12 @@ class Settings(BaseSettings):
         default=DEFAULT_SNAPSHOT_PATH,
         description="Analytics snapshot JSON consumed by the snapshot analytics repository.",
     )
+    samples_dir: Path = Field(
+        default=DEFAULT_SAMPLES_DIR,
+        description="Root of the approved bundled samples; only registered subdirectories "
+        "are ever analyzed.",
+    )
+    bandit_timeout_seconds: int = Field(default=60, ge=5, le=600)
 
 
 @lru_cache
