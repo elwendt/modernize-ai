@@ -56,3 +56,7 @@ Thumbs.db
 
 # Generated assessment exports (runtime output; not committed)
 /exports/
+
+# IDE configuration
+.idea/
+.vs/
