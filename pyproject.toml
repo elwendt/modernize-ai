@@ -16,11 +16,14 @@ dependencies = [
     "pydantic>=2.8",
     "pydantic-settings>=2.4",
     "httpx>=0.27",
+    # Static security analysis of approved bundled samples (run as a subprocess).
+    "bandit>=1.7",
 ]
 
 [project.optional-dependencies]
 frontend = ["streamlit>=1.40"]
-dev = ["pytest>=8.3", "ruff>=0.8"]
+# jsonschema validates fixtures against the generated contract schemas in tests.
+dev = ["pytest>=8.3", "ruff>=0.8", "jsonschema>=4.23"]
 
 [tool.setuptools.packages.find]
 include = ["app*", "frontend*"]
@@ -33,7 +36,8 @@ app = ["data/snapshots/*.json"]
 target-version = "py312"
 line-length = 100
 # databricks/ is maintained by the project owner and may contain notebook exports.
-extend-exclude = ["databricks"]
+# samples/ holds legacy code that is analysed as input and must stay unmodified.
+extend-exclude = ["databricks", "samples"]
 
 [tool.ruff.lint]
 select = [

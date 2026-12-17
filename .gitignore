@@ -50,3 +50,13 @@ Thumbs.db
 
 # Streamlit local secrets
 .streamlit/secrets.toml
+
+# Editor settings (machine-specific)
+.vscode/
+
+# Generated assessment exports (runtime output; not committed)
+/exports/
+
+# IDE configuration
+.idea/
+.vs/

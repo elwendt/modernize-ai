@@ -36,11 +36,15 @@ docker compose down               # stop and remove containers
   the shell or a local `.env` file, falling back to the defaults in `compose.yaml`.
 - Both containers run as non-root with a read-only root filesystem (see
   [security.md](security.md)).
+- The backend image includes the approved samples at `/srv/samples`
+  (`MODERNIZE_SAMPLES_DIR`) and Bandit, so `POST /api/v1/assessments` works in the
+  container. Bandit writes its report to the `/tmp` tmpfs.
 
 ### Validation status
 
 Docker is **not installed** on the primary development machine, so the images have
-not yet been built or run locally. What has been verified:
+not been run locally. The CI `docker-build` job builds both images. What has been
+verified:
 
 - The Docker-equivalent install (`pip install --constraint constraints.txt .` into a
   clean Python 3.12 virtual environment) bundles the snapshot data, and
@@ -56,7 +60,7 @@ not yet been built or run locally. What has been verified:
 requests to `main`:
 
 1. **lint-and-test:** checkout → Python 3.12 → install with `constraints.txt` →
-   `ruff check` → `ruff format --check` → `pytest`.
+   `ruff check` → `ruff format --check` → `python -m app.contracts check` → `pytest`.
 2. **docker-build:** `docker compose config --quiet` → `docker compose build`.
 
 No external credentials are required.

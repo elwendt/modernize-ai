@@ -19,6 +19,7 @@ from app.api.router import api_router
 from app.config import Settings, get_settings
 from app.logging_config import configure_logging
 from app.repositories.analytics import SnapshotAnalyticsRepository
+from app.services.assessment import build_assessment_service
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.analytics_repository = SnapshotAnalyticsRepository(settings.snapshot_path)
+    app.state.assessment_runner = build_assessment_service(settings)
 
     app.add_middleware(RequestContextMiddleware)
     register_exception_handlers(app)

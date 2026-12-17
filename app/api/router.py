@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.api.routes import analytics, system
+from app.api.routes import analytics, assessments, system
 
 API_V1_PREFIX = "/api/v1"
 
@@ -11,3 +11,4 @@ api_router = APIRouter()
 api_router.include_router(system.router)
 # Versioned resource endpoints.
 api_router.include_router(analytics.router, prefix=API_V1_PREFIX)
+api_router.include_router(assessments.router, prefix=API_V1_PREFIX)

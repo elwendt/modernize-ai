@@ -1,0 +1,58 @@
+[
+  {
+    "application_id": "APP-001",
+    "application_name": "Inventory Management System",
+    "department": "Operations",
+    "technology_stack": [
+      "Python",
+      "Tkinter",
+      "SQLite"
+    ],
+    "business_criticality": "HIGH",
+    "lifecycle_status": "ACTIVE"
+  },
+  {
+    "application_id": "APP-002",
+    "application_name": "Permit Management System",
+    "department": "Planning",
+    "technology_stack": [
+      "ASP.NET",
+      "SQL Server"
+    ],
+    "business_criticality": "CRITICAL",
+    "lifecycle_status": "MAINTENANCE"
+  },
+  {
+    "application_id": "APP-003",
+    "application_name": "Transportation Reporting System",
+    "department": "Transportation",
+    "technology_stack": [
+      "SQL Server",
+      "SSRS"
+    ],
+    "business_criticality": "HIGH",
+    "lifecycle_status": "ACTIVE"
+  },
+  {
+    "application_id": "APP-004",
+    "application_name": "Employee Directory",
+    "department": "Human Resources",
+    "technology_stack": [
+      "PHP",
+      "MySQL"
+    ],
+    "business_criticality": "MEDIUM",
+    "lifecycle_status": "DEPRECATED"
+  },
+  {
+    "application_id": "APP-005",
+    "application_name": "Project Tracking System",
+    "department": "Administration",
+    "technology_stack": [
+      "Microsoft Access",
+      "VBA"
+    ],
+    "business_criticality": "HIGH",
+    "lifecycle_status": "DEPRECATED"
+  }
+]

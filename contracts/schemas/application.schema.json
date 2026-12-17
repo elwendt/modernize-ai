@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:modernize-ai:contract:1.0.0:application",
+  "$comment": "ModernizeAI shared data contract 1.0.0. Generated from app.models.contract.Application; do not edit by hand. Regenerate with: python -m app.contracts generate",
+  "$defs": {
+    "BusinessCriticality": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "title": "BusinessCriticality",
+      "type": "string"
+    },
+    "LifecycleStatus": {
+      "enum": [
+        "ACTIVE",
+        "MAINTENANCE",
+        "DEPRECATED",
+        "RETIRED"
+      ],
+      "title": "LifecycleStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A legacy application in the modernization portfolio.",
+  "properties": {
+    "application_id": {
+      "description": "Unique application identifier.",
+      "maxLength": 64,
+      "pattern": "^APP-[0-9]{3}$",
+      "title": "Application Id",
+      "type": "string"
+    },
+    "application_name": {
+      "description": "Human-readable application name.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Application Name",
+      "type": "string"
+    },
+    "department": {
+      "description": "Owning department.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Department",
+      "type": "string"
+    },
+    "technology_stack": {
+      "description": "Technologies used by the application; no null items.",
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Technology Stack",
+      "type": "array"
+    },
+    "business_criticality": {
+      "$ref": "#/$defs/BusinessCriticality"
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/LifecycleStatus"
+    }
+  },
+  "required": [
+    "application_id",
+    "application_name",
+    "department",
+    "technology_stack",
+    "business_criticality",
+    "lifecycle_status"
+  ],
+  "title": "Application",
+  "type": "object"
+}

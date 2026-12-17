@@ -1,51 +1,42 @@
-"""Service interfaces for upcoming functionality.
+"""Service interfaces.
 
-These protocols fix the *responsibilities* and boundaries of each service so that
-the API layer can depend on abstractions (dependency inversion). Their payload
-types are PROVISIONAL: they use plain mappings until the application, assessment
-and finding models are defined from the approved ``docs/data-contract.md``.
-
-No implementations exist yet; they arrive with the static-analysis (Day 2+) and
-LLM-integration work.
+The API layer depends on these protocols (dependency inversion), not on concrete
+classes. Analyzer-level interfaces live in :mod:`app.analyzers.base`
+(``Analyzer``); the concrete assessment service is
+:class:`app.services.assessment.AssessmentService`.
 """
 
 from collections.abc import Mapping, Sequence
 from typing import Any, Protocol
 
-# Placeholder alias until the data contract defines concrete models.
-Record = Mapping[str, Any]
+from app.models.contract import Finding
+from app.services.assessment import AssessmentRun
 
 
-class ApplicationAnalysisService(Protocol):
-    """Deterministic static analysis of a registered sample application.
+class AssessmentRunner(Protocol):
+    """Runs deterministic analysis for an approved application."""
 
-    Must never execute analyzed source code.
-    """
-
-    def analyze(self, application_id: str) -> Record:
-        """Run deterministic analysis and return factual findings with evidence."""
+    def approved_application_ids(self) -> list[str]:
+        """Return the application IDs that may be assessed."""
         ...
 
-
-class AssessmentService(Protocol):
-    """Builds risk assessments from deterministic analysis results."""
-
-    def assess(self, application_id: str) -> Record:
-        """Return an assessment for a previously analyzed application."""
+    def assess(self, application_id: str) -> AssessmentRun:
+        """Assess an approved application; analysis failures yield a FAILED run."""
         ...
 
 
 class RecommendationService(Protocol):
-    """Explains verified findings using an LLM.
+    """Explains verified findings using an LLM (planned; no implementation yet).
 
-    Implementations must ground every recommendation in supplied evidence, must not
-    invent findings, and must degrade gracefully when the LLM is unavailable.
+    Implementations must ground every recommendation in the supplied findings, must
+    not invent findings, and must degrade gracefully when the LLM is unavailable.
+    The output type is provisional until recommendations are added to the contract.
     """
 
     def is_available(self) -> bool:
         """Return whether the underlying LLM provider can currently be used."""
         ...
 
-    def recommend(self, findings: Sequence[Record]) -> Sequence[Record]:
+    def recommend(self, findings: Sequence[Finding]) -> Sequence[Mapping[str, Any]]:
         """Return evidence-referenced recommendations for human review."""
         ...

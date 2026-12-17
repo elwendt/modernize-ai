@@ -1,0 +1,72 @@
+[
+  {
+    "assessment_id": "ASM-SYN-0001",
+    "application_id": "APP-001",
+    "assessment_timestamp": "2026-12-02T09:00:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0002",
+    "application_id": "APP-001",
+    "assessment_timestamp": "2026-12-09T09:00:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0003",
+    "application_id": "APP-002",
+    "assessment_timestamp": "2026-12-02T09:30:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0004",
+    "application_id": "APP-002",
+    "assessment_timestamp": "2026-12-09T09:30:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0005",
+    "application_id": "APP-003",
+    "assessment_timestamp": "2026-12-02T10:00:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0006",
+    "application_id": "APP-003",
+    "assessment_timestamp": "2026-12-09T10:00:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0007",
+    "application_id": "APP-004",
+    "assessment_timestamp": "2026-12-02T10:30:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0008",
+    "application_id": "APP-004",
+    "assessment_timestamp": "2026-12-09T10:30:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0009",
+    "application_id": "APP-005",
+    "assessment_timestamp": "2026-12-02T11:00:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "COMPLETED"
+  },
+  {
+    "assessment_id": "ASM-SYN-0010",
+    "application_id": "APP-005",
+    "assessment_timestamp": "2026-12-09T11:00:00.000Z",
+    "analyzer_version": "synthetic-fixture-1.0.0",
+    "assessment_status": "FAILED"
+  }
+]

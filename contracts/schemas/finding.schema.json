@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:modernize-ai:contract:1.0.0:finding",
+  "$comment": "ModernizeAI shared data contract 1.0.0. Generated from app.models.contract.Finding; do not edit by hand. Regenerate with: python -m app.contracts generate",
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "FindingCategory": {
+      "enum": [
+        "SECURITY",
+        "ARCHITECTURE",
+        "DEPENDENCY",
+        "DATABASE",
+        "MAINTAINABILITY"
+      ],
+      "title": "FindingCategory",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A single fact established by deterministic analysis.",
+  "if": {
+    "properties": {
+      "line_number": {
+        "type": "integer"
+      }
+    }
+  },
+  "properties": {
+    "finding_id": {
+      "description": "Unique finding identifier.",
+      "maxLength": 64,
+      "pattern": "^FND-[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "assessment_id": {
+      "description": "References Assessment.assessment_id.",
+      "maxLength": 64,
+      "pattern": "^ASM-[A-Z0-9]+(-[A-Z0-9]+)*$",
+      "title": "Assessment Id",
+      "type": "string"
+    },
+    "application_id": {
+      "description": "Must equal the referenced assessment's application_id.",
+      "maxLength": 64,
+      "pattern": "^APP-[0-9]{3}$",
+      "title": "Application Id",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/FindingCategory"
+    },
+    "finding_type": {
+      "description": "Rule or finding type identifier.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Finding Type",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "confidence": {
+      "$ref": "#/$defs/Confidence"
+    },
+    "source_file": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Relative source path, or null for application-level findings.",
+      "title": "Source File"
+    },
+    "line_number": {
+      "anyOf": [
+        {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "1-based line number; requires source_file.",
+      "title": "Line Number"
+    },
+    "description": {
+      "description": "Explanation of the finding.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Description",
+      "type": "string"
+    },
+    "detection_method": {
+      "description": "How the finding was detected.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Detection Method",
+      "type": "string"
+    },
+    "detected_at": {
+      "description": "When the finding was detected (UTC).",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|\\+00:00)$",
+      "title": "Detected At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "finding_id",
+    "assessment_id",
+    "application_id",
+    "category",
+    "finding_type",
+    "severity",
+    "confidence",
+    "source_file",
+    "line_number",
+    "description",
+    "detection_method",
+    "detected_at"
+  ],
+  "then": {
+    "properties": {
+      "source_file": {
+        "type": "string"
+      }
+    }
+  },
+  "title": "Finding",
+  "type": "object"
+}

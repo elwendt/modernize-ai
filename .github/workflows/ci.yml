@@ -44,6 +44,9 @@ jobs:
       - name: Ruff format check
         run: ruff format --check .
 
+      - name: Contract artifacts are current
+        run: python -m app.contracts check
+
       - name: Pytest
         run: pytest
 

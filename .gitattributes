@@ -1,0 +1,32 @@
+# Normalize text files and use LF in the working directory
+* text=auto eol=lf
+
+# Python
+*.py text eol=lf
+*.ipynb text eol=lf
+
+# Configuration and data
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.sql text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+*.parquet binary
